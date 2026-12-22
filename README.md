@@ -127,17 +127,17 @@ curl -s https://api.keyroute.io/v1/models \
 
 返回结果里 `data[].id` 就是可用的模型名。如果创建 Key 时设置了模型白名单，只会列出白名单内的模型。
 
-截至 2026-12-21，KeyRoute 渠道中配置的部分模型名示例：
+截至 2026-12-22，KeyRoute 渠道中配置的部分模型名示例：
 
 | 厂商 | 模型名 |
 | --- | --- |
 | Anthropic | `claude-sonnet-4-6`、`claude-sonnet-4-5-20250929`、`claude-opus-4-6`、`claude-haiku-4-5-20251001` |
-| OpenAI | `gpt-4.1`、`gpt-4o`、`gpt-5`、`gpt-5.2`、`o3` |
-| Google | `gemini-2.5-pro`、`gemini-2.5-flash` |
-| DeepSeek | `deepseek-v3`、`deepseek-r1` |
-| xAI | `grok-3`、`grok-4-0709` |
+| OpenAI | `gpt-4.1`、`gpt-4o`、`gpt-5`、`gpt-5.2` |
+| Google | `gemini-3.1-pro-preview`、`gemini-3.8-flash` |
+| DeepSeek | `deepseek-chat`、`deepseek-v3.2`、`deepseek-r1-0528` |
+| xAI | `grok-4.5`、`grok-4.7` |
 
-注意：`claude-sonnet-4`、`claude-opus-4`、`deepseek-chat` 这类简写**不在**当前列表中，请使用上表或 `/v1/models` 返回的完整名称。上架模型会变化，以 `/v1/models` 为准。
+注意：`claude-sonnet-4`、`claude-opus-4` 这类简写**不在**当前列表中，请使用上表或 `/v1/models` 返回的完整名称。上架模型会变化，以 `/v1/models` 为准。
 
 在 Claude Code 中切换模型：会话里输入 `/model`，或启动时 `claude --model claude-sonnet-4-6`，也可以设置环境变量 `ANTHROPIC_MODEL`。
 
@@ -253,6 +253,10 @@ console.log(resp.choices[0].message.content);
 - 用脚本配置的：运行 `bash setup.sh --uninstall`（Windows：`.\setup.ps1 -Uninstall`）。脚本只移除自己写入的两个变量；如果这两个变量在配置前已有值，会恢复原值；配置前不存在 `settings.json` 的，会删除该文件。原始备份文件会保留，可手动删除。
 - 手动配置的：从 `~/.claude/settings.json` 的 `env` 中删除 `ANTHROPIC_BASE_URL` 和 `ANTHROPIC_AUTH_TOKEN`，并删除 shell 配置文件（如 `~/.zshrc`、`~/.bashrc`）或 PowerShell `$PROFILE` 中对应的 export 行。
 - Cursor：在 Settings → Models 中关闭 OpenAI API Key 和 Override OpenAI Base URL。
+
+## 团队共用自己的官方 Key
+
+如果你的团队共用的是自己在 DeepSeek、Kimi、通义千问、智谱等官方平台申请的 API Key，我们正在准备一个自带 Key 的团队网关：统一入口、按成员统计用量、成员限额和团队费用分摊。该服务**尚未开放**，目前只做意向登记，不收款。详情与登记：<https://keyroute.io/team>
 
 ## 许可证
 

@@ -127,17 +127,17 @@ curl -s https://api.keyroute.io/v1/models \
 
 `data[].id` in the response is the model name to use. If the key has a model allowlist, only allowlisted models are returned.
 
-Examples of model names configured on KeyRoute as of 2026-12-21:
+Examples of model names configured on KeyRoute as of 2026-12-22:
 
 | Provider | Model names |
 | --- | --- |
 | Anthropic | `claude-sonnet-4-6`, `claude-sonnet-4-5-20250929`, `claude-opus-4-6`, `claude-haiku-4-5-20251001` |
-| OpenAI | `gpt-4.1`, `gpt-4o`, `gpt-5`, `gpt-5.2`, `o3` |
-| Google | `gemini-2.5-pro`, `gemini-2.5-flash` |
-| DeepSeek | `deepseek-v3`, `deepseek-r1` |
-| xAI | `grok-3`, `grok-4-0709` |
+| OpenAI | `gpt-4.1`, `gpt-4o`, `gpt-5`, `gpt-5.2` |
+| Google | `gemini-3.1-pro-preview`, `gemini-3.8-flash` |
+| DeepSeek | `deepseek-chat`, `deepseek-v3.2`, `deepseek-r1-0528` |
+| xAI | `grok-4.5`, `grok-4.7` |
 
-Short names such as `claude-sonnet-4`, `claude-opus-4` and `deepseek-chat` are **not** in the current list. The catalog changes; `/v1/models` is authoritative.
+Short names such as `claude-sonnet-4` and `claude-opus-4` are **not** in the current list. The catalog changes; `/v1/models` is authoritative.
 
 Switching models in Claude Code: run `/model` in a session, start with `claude --model claude-sonnet-4-6`, or set `ANTHROPIC_MODEL`.
 
@@ -251,6 +251,10 @@ With the Anthropic Python SDK, set `base_url` to `https://api.keyroute.io` (no `
 - Configured with the script: run `bash setup.sh --uninstall` (Windows: `.\setup.ps1 -Uninstall`). Only the two variables the script wrote are removed; values that existed before setup are restored; if `settings.json` did not exist before, it is deleted. The original backup file is kept and can be deleted manually.
 - Configured manually: remove `ANTHROPIC_BASE_URL` and `ANTHROPIC_AUTH_TOKEN` from `env` in `~/.claude/settings.json`, and remove any matching export lines from shell profiles (`~/.zshrc`, `~/.bashrc`) or the PowerShell `$PROFILE`.
 - Cursor: turn off OpenAI API Key and Override OpenAI Base URL in Settings → Models.
+
+## Teams using their own official key
+
+If your team shares an official API key that you created yourselves with providers such as DeepSeek, Kimi, Qwen or Zhipu GLM, we are preparing a bring-your-own-key team gateway: one entry point, per-member usage stats, member limits and team cost split. It is **not open yet**; we are only collecting interest and take no payment. Details and sign-up: <https://keyroute.io/team>
 
 ## License
 
