@@ -1,0 +1,15 @@
+# secrets
+.env
+.env.*
+*.key
+
+# files created by the setup scripts
+.keyroute-setup-state.json
+settings.json.keyroute-backup-*
+*.keyroute-tmp
+
+# tooling
+node_modules/
+__pycache__/
+.venv/
+.DS_Store
